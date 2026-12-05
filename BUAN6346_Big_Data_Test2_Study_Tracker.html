@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10252a">
+<title>Big Data Test 2 Study Tracker</title>
+<style>
+:root{color-scheme:light;--ink:#102629;--muted:#455a5b;--line:#d2dfdc;--surface:#fff;--canvas:#eef4f2;--accent:#006653;--tint:#def4ea;--danger:#9e3526;--danger-bg:#fff0ed}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer}button,input,select,a{outline-offset:4px}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #0d9077}
+button{touch-action:manipulation}button:disabled{cursor:default}
+a{color:var(--accent)}h1,h2,h3,p{margin:0}h2{font-size:clamp(1.4rem,3vw,2rem);line-height:1.2}h3{font-size:1.1rem;line-height:1.3}
+.header{background:#10252a;color:#fff;padding:36px 0 33px;border-bottom:4px solid #77d7b2}
+.wrap{width:min(1180px,calc(100% - 40px));margin:auto}
+.eyebrow{font-size:.88rem;font-weight:650;color:#a8e6d0;margin-bottom:8px}
+h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.08;letter-spacing:-.045em}
+.deck{margin-top:11px;color:#e1eeea}.deck a{color:#a8e6d0}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.metric{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.metric strong{display:block;font-size:1.45rem;font-variant-numeric:tabular-nums}.metric span{color:var(--muted);font-size:.9rem}
+progress{display:block;width:100%;height:9px;margin:12px 0 15px;accent-color:var(--accent)}
+.controls,.tabs,.row,.action-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.controls{justify-content:space-between;margin-bottom:16px}.controls p{color:var(--muted);font-size:.88rem}
+.tabs{margin:0 0 16px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.btn,.tab,.option{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 12px;text-align:left}
+.btn:hover,.tab:hover,.option:not(:disabled):hover,.lesson-link:hover{border-color:var(--accent);background:#f1faf5}
+.tab{font-weight:650}.active,.primary,.active:hover,.primary:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:16px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(14px,3vw,25px);margin-bottom:12px}
+.layout>aside{position:sticky;top:14px;padding:14px}.layout>aside input,.layout>aside select{width:100%;border:1px solid var(--line);border-radius:8px;background:#fff;padding:9px;margin-top:8px}
+.lesson-link{display:block;width:100%;text-align:left;border:1px solid transparent;background:#f6f9f8;border-radius:8px;margin-top:7px;padding:8px 10px;color:var(--ink);line-height:1.3}
+.lesson-link[aria-current=true]{background:var(--tint);border-color:#8ecdb6}
+.meta,.status{color:var(--accent);font-size:.85rem;font-weight:650}.lesson-link small{display:block;color:var(--muted);margin-top:3px}
+.card h2,.card h3{margin-bottom:9px}.intro{color:var(--muted);margin-bottom:14px}.example,.trap{border-radius:8px;padding:12px 14px;background:#edf8f3;margin:12px 0}.trap{background:#fbf3e3}.example strong,.trap strong{display:block}
+.concept,.question{border-top:1px solid var(--line);padding:13px 0}.concept .row{justify-content:space-between}.concept h3{margin:0}.concept p{margin-top:6px}
+.checked,.correct{background:var(--tint);color:#075740;border-color:#8ecdb6}.wrong{background:var(--danger-bg);color:var(--danger);border-color:#e7aca4}
+.question fieldset{border:0;padding:0;margin:0;min-width:0}.question legend{padding:0;margin-bottom:8px;font-weight:700}.option{display:block;width:100%;margin-bottom:6px}.option[aria-pressed=true]:not(.correct):not(.wrong){border:2px solid var(--accent);padding:7px 11px;background:#edf8f3}
+.feedback{margin-top:8px;color:var(--muted)}.feedback strong{color:var(--ink)}.warning{color:var(--danger);font-weight:650}
+.study-list,.sources{padding-left:22px}.study-list li,.sources li{margin:8px 0}.study-list .btn{margin-top:5px}
+.glossary{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;margin-bottom:0}.glossary dt{font-weight:700}.glossary dd{margin:3px 0;color:var(--muted)}
+details summary{cursor:pointer;font-weight:650}.history{margin-top:15px}.footer{padding:8px 0 25px;color:var(--muted);font-size:.9rem}
+[hidden]{display:none!important}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.layout>aside{position:static}.layout>aside #lessonList{max-height:220px;overflow:auto}.wrap{width:calc(100% - 24px)}.metrics{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.header{padding-top:25px}.metric{padding:8px 10px}.metric span{font-size:.83rem}.glossary{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="header"><div class="wrap">
+  <p class="eyebrow">UT Dallas · BUAN 6346.001 · Waseem Shadid</p>
+  <h1>Big Data Test 2 Study Tracker</h1>
+  <p class="deck">Spark Core, Spark SQL and DataFrames, and ML/AI</p>
+</div></header>
+<main class="wrap">
+  <section class="metrics" aria-label="Study progress" id="metrics"></section>
+  <progress id="progress" aria-label="Lesson confidence progress"></progress>
+  <div class="controls">
+    <p id="storageNote" role="status">Progress is saved in this browser where supported.</p>
+    <div class="row"><button class="btn" id="export">Export progress</button><button class="btn" id="import">Restore progress</button><input id="backup" type="file" accept=".json,application/json" hidden></div>
+  </div>
+  <nav class="tabs" aria-label="Study views">
+    <button class="tab active" data-view="learn" aria-current="page">Learn &amp; track</button>
+    <button class="tab" data-view="plan">Study plan</button>
+    <button class="tab" data-view="mock">Mock exam</button>
+    <button class="tab" data-view="glossary">Glossary</button>
+    <button class="tab" data-view="sources">Coverage</button>
+  </nav>
+  <section class="layout" id="learn">
+    <aside class="card"><h3>Lessons</h3>
+      <input id="search" aria-label="Search lessons" type="search" placeholder="Search Spark, skew, joins…">
+      <select id="filter" aria-label="Filter lessons">
+        <option value="all">All lessons</option><option value="todo">Not yet confident</option><option value="missed">Missed practice questions</option>
+        <option>Spark core</option><option>Spark SQL &amp; DataFrames</option><option>ML &amp; AI</option>
+      </select>
+      <div id="lessonList"></div>
+    </aside>
+    <section id="lesson" aria-label="Selected lesson"></section>
+  </section>
+  <section id="plan" hidden></section>
+  <section id="mock" hidden></section>
+  <section id="glossary" hidden></section>
+  <section id="sources" hidden></section>
+  <p class="footer">The course map guides this tracker. Check Canvas for the official Test 2 scope and format.</p>
+</main>
+<script type="application/json" id="course-data">[{"id": "l1", "title": "Spark in the Hadoop ecosystem", "group": "Spark core", "goal": "Walk through the Loudacre pipeline from MySQL to distributed analytics.", "concepts": [["Storage, compute and resources", "HDFS stores and replicates files, Spark computes results, and YARN allocates cluster resources when Spark runs on YARN."], ["Spark versus MapReduce", "Spark can pipeline narrow operations and reuse persisted intermediate results. Traditional chains of separate MapReduce jobs materialize intermediate outputs between jobs."], ["When Spark helps", "Repeated transformations, joins and iterative workloads can benefit from parallel computing and reuse. A small dataset may finish faster on one machine once cluster overhead is considered."]], "practice": [{"id": "l1-p1", "lesson": "l1", "prompt": "Which component actually runs your account aggregation?", "options": ["YARN ResourceManager", "Sqoop", "Spark", "HDFS"], "correct": 2, "why": "Spark runs the aggregation. HDFS stores the inputs, Sqoop ingests them, and YARN allocates resources."}, {"id": "l1-p2", "lesson": "l1", "prompt": "Why can Spark help when several outputs reuse one costly transformation?", "options": ["It can persist that intermediate result", "It removes the need for partitions", "It moves all processing to the driver", "It automatically indexes every HDFS file"], "correct": 0, "why": "Persisting the reused data can avoid recomputing its upstream work."}, {"id": "l1-p3", "lesson": "l1", "prompt": "Which system would you choose to parallelize a join of two tables already in HDFS?", "options": ["Spark SQL", "The HDFS NameNode", "The YARN scheduler by itself", "Sqoop import"], "correct": 0, "why": "Spark SQL performs distributed relational computation over stored data."}], "mock": [{"id": "l1-m1", "lesson": "l1", "prompt": "A Spark job runs on YARN today and Spark Standalone tomorrow. What role stays with Spark?", "options": ["Replicating HDFS blocks", "Importing relational tables using JDBC", "Managing all cluster allocations in both deployments", "Planning and running the data computation"], "correct": 3, "why": "The cluster manager can change while Spark still executes the application."}, {"id": "l1-m2", "lesson": "l1", "prompt": "An analyst runs 20 algorithms on a 200-row CSV. Why might local execution win?", "options": ["Small files cannot be read by Spark", "Small datasets trigger an obligatory shuffle", "Task scheduling and serialization can dominate the tiny workload", "YARN only accepts Parquet"], "correct": 2, "why": "Cluster overhead can outweigh useful parallel work on small inputs."}, {"id": "l1-m3", "lesson": "l1", "prompt": "A dashboard should retain output after executors shut down. What belongs at the end of the job?", "options": ["Call count and close Spark", "Write results to durable storage", "Register a local temporary view", "Persist in executor memory"], "correct": 1, "why": "Durable output must be written to storage that outlives the application."}], "example": "Sqoop can ingest the accounts table into HDFS. Spark can read those files and transform them under YARN. The resulting Parquet data can feed later SQL queries.", "trap": "Spark can use memory, disk and network during one job. Its role is distributed computation."}, {"id": "l2", "title": "Drivers, executors and tasks", "group": "Spark core", "goal": "Name who coordinates the work, allocates resources, and computes partitions.", "concepts": [["Driver and cluster manager", "The driver runs the application’s main control logic and schedules tasks. A cluster manager such as YARN allocates resources for the application."], ["Executors and tasks", "Executors run tasks and can store cached partitions. Within a stage, Spark typically schedules one task per partition."], ["Job, stage and task", "An action triggers computation. Spark organizes jobs into stages. Shuffle boundaries commonly divide stages, and tasks process partitions within stages."]], "practice": [{"id": "l2-p1", "lesson": "l2", "prompt": "Where do Spark tasks normally run?", "options": ["The notebook interface", "Executors", "The NameNode process", "The Hive metastore"], "correct": 1, "why": "The driver schedules tasks and executor processes run them."}, {"id": "l2-p2", "lesson": "l2", "prompt": "What commonly separates one execution stage from the next?", "options": ["Each worker machine", "Every Python function", "Every select clause", "A shuffle dependency"], "correct": 3, "why": "A shuffle exchanges data between stages, creating a scheduling boundary."}, {"id": "l2-p3", "lesson": "l2", "prompt": "A stage has 20 partitions and 4 available task slots. What is expected?", "options": ["The last 16 partitions are dropped", "All tasks must execute simultaneously", "The driver processes exactly 16 partitions", "Tasks can run in waves"], "correct": 3, "why": "The slots are reused as tasks finish."}], "mock": [{"id": "l2-m1", "lesson": "l2", "prompt": "A large computation is healthy on executors until collecting the result causes an out-of-memory error. Where is the likely pressure?", "options": ["Driver memory", "NameNode disk", "The cluster manager’s scheduling queue", "Hive metastore memory"], "correct": 0, "why": "collect sends all result rows to the driver, which must be able to hold them."}, {"id": "l2-m2", "lesson": "l2", "prompt": "Hundreds of tiny tasks spend little time processing rows and most time starting up. What should you investigate first?", "options": ["Lost HDFS replication", "The SQL NULL comparison syntax", "A missing label column", "Excessively fine partitioning"], "correct": 3, "why": "Too many tiny partitions can add scheduling overhead relative to the useful work."}, {"id": "l2-m3", "lesson": "l2", "prompt": "You added executors, but a stage with two partitions uses just two tasks. What limits that stage’s parallelism?", "options": ["The number of partitions", "The number of key values returned to the driver", "The number of views registered", "The number of actions already run"], "correct": 0, "why": "Each task in the stage processes a partition, so extra slots cannot split those two tasks automatically."}], "example": "A daily sales job starts in the driver and asks for executors. When a write triggers execution, executors process their assigned partitions and send status updates to the driver.", "trap": "A worker machine can host executors. An executor is a process, and a task is a unit of work."}, {"id": "l3", "title": "RDDs, lazy evaluation and lineage", "group": "Spark core", "goal": "Predict when operations run and explain how Spark can recover lost data.", "concepts": [["RDDs", "A Resilient Distributed Dataset is an immutable collection split into partitions. Transformations describe new RDDs, leaving the original unchanged."], ["Transformations and actions", "map, filter and flatMap describe new datasets. count, take and collect request results and trigger the computations needed to produce them."], ["Lineage and caching", "Lineage records how an RDD was derived. Spark can usually rebuild a lost partition from recorded dependencies and available inputs. Cache or persist requests reuse of computed partitions after an action."]], "practice": [{"id": "l3-p1", "lesson": "l3", "prompt": "Which call triggers computation in this RDD chain: filter, map, count?", "options": ["filter", "map", "All three execute immediately", "count"], "correct": 3, "why": "count requests a final result and triggers the upstream operations needed to produce it."}, {"id": "l3-p2", "lesson": "l3", "prompt": "What does lineage make possible if a partition is lost?", "options": ["Recreation from available upstream dependencies", "Permanent backup of every intermediate row", "Automatic recovery of an arbitrary external API’s prior response", "Guaranteed recovery from destroyed input files"], "correct": 0, "why": "Lineage records the steps needed to recompute partitions, provided their inputs are still available."}, {"id": "l3-p3", "lesson": "l3", "prompt": "A mapper emits zero or more words per input line. Which RDD operation yields one flat stream of words?", "options": ["map with the default return shape", "flatMap", "count", "filter"], "correct": 1, "why": "flatMap flattens the per-line collections into the resulting sequence."}], "mock": [{"id": "l3-m1", "lesson": "l3", "prompt": "A program defines an unused RDD branch and counts a separate branch. What runs for the count?", "options": ["Only the final count with no dependencies", "The dependencies needed by the counted branch", "Every defined branch in the script", "Every cached result in the application"], "correct": 1, "why": "Spark evaluates the dependencies needed by the action, so the unused branch need not run."}, {"id": "l3-m2", "lesson": "l3", "prompt": "A notebook repeatedly counts the same uncached transformed RDD. Why might later calls repeat the work?", "options": ["A count always creates a new physical input file", "The first count deletes the input", "Lineage describes how to compute data and does not retain the computed partitions by itself", "The driver cannot run two actions on one RDD"], "correct": 2, "why": "Persist the reused RDD when recomputation costs more than keeping the partitions available."}, {"id": "l3-m3", "lesson": "l3", "prompt": "Spark loses one cached partition and its source is still readable. What is the typical recovery?", "options": ["Read the lost values directly from the driver’s program text", "Return empty values for the partition", "Recompute the missing partition using lineage", "Rebuild every cached partition from scratch in all cases"], "correct": 2, "why": "Lineage allows Spark to reconstruct missing partitions from their dependencies."}], "example": "An RDD of server logs is filtered to errors and mapped to status codes. Spark records the transformations and computes the result when the program asks for a count.", "trap": "Calling cache is itself lazy. The first action still has to compute the partitions it needs."}, {"id": "l4", "title": "Shuffles, keyed aggregation and skew", "group": "Spark core", "goal": "Recognize network movement and choose a sensible fix for common bottlenecks.", "concepts": [["Narrow and wide dependencies", "A filter or row-wise map can normally operate within existing partitions. Grouping records from many partitions by key can require a wide dependency and a shuffle."], ["reduceByKey and groupByKey", "For associative and commutative aggregation such as summation, reduceByKey can combine values locally before transfer. groupByKey gathers all values for each key and can move more data."], ["Data skew", "A dominant key can overload a partition and create a straggler. Look at task durations and partition sizes. Pre-aggregation or targeted skew handling can help where the operation permits."]], "practice": [{"id": "l4-p1", "lesson": "l4", "prompt": "Which operation usually requires records from different partitions to meet by key?", "options": ["Mapping each value to lowercase", "Dropping a named column", "Grouping by customer ID across the full dataset", "Filtering each row by amount"], "correct": 2, "why": "Rows for a customer can start in different partitions, so grouping may need a shuffle."}, {"id": "l4-p2", "lesson": "l4", "prompt": "Which pair-RDD operation fits summing order counts by state?", "options": ["groupByKey followed by collecting all values to the driver", "take followed by a local subtotal", "reduceByKey with addition", "filter on the state column alone"], "correct": 2, "why": "reduceByKey can combine partial sums before transferring data across the network."}, {"id": "l4-p3", "lesson": "l4", "prompt": "Most tasks take a second, but one task handling a hot key takes 90 seconds. What is the first suspected cause?", "options": ["Lazy evaluation prevented the stage from starting", "Data skew", "The SQL schema has too few columns", "Every partition has identical size"], "correct": 1, "why": "Uneven work distribution can make one partition block stage completion."}], "mock": [{"id": "l4-m1", "lesson": "l4", "prompt": "Spark sums revenue by store, and one store accounts for most rows. Why might merely raising the number of hash partitions fail?", "options": ["The dominant store key can still hash to a single partition", "More partitions always switch off parallel processing", "The added partitions remove that store key", "Hash partitioning distributes every single key evenly by default"], "correct": 0, "why": "A single key normally stays together in a standard hash partition."}, {"id": "l4-m2", "lesson": "l4", "prompt": "An analyst needs the complete list of original order IDs per customer. Why is a running count insufficient?", "options": ["A count always brings all order IDs to the driver", "Count cannot run on distributed data", "Every customer appears once", "The output requires individual values that the count discards"], "correct": 3, "why": "A summary must retain the information required by the question."}, {"id": "l4-m3", "lesson": "l4", "prompt": "A filter can safely remove irrelevant records before a join. What is the practical benefit?", "options": ["The filtering stage persists data permanently", "Fewer rows may need to cross the network", "The join switches from SQL to RDD mode", "All matching keys become unique"], "correct": 1, "why": "Reducing inputs early can decrease downstream compute and shuffle effort."}], "example": "To sum orders by state, workers first combine local totals and then bring same-state totals together. A state with a disproportionate share of the input can make one task slow.", "trap": "If the operation requires all original values, a partial sum cannot substitute for those values."}, {"id": "l5", "title": "DataFrames, schemas and Spark SQL", "group": "Spark SQL & DataFrames", "goal": "Follow the same analysis from a named schema through a temporary view to an action.", "concepts": [["Schema-aware processing", "A DataFrame is a distributed collection with named, typed columns. Spark SQL can use the schema and expressions to plan the work."], ["DataFrame and SQL interfaces", "DataFrame expressions and SQL queries can describe equivalent work for Spark’s SQL engine. A local temporary view gives SQL a session-scoped name for a DataFrame."], ["Reading and checking types", "A CSV schema may need inference or an explicit declaration. Inspect schema before aggregating or joining, especially for dates, keys and numeric fields."]], "practice": [{"id": "l5-p1", "lesson": "l5", "prompt": "What does registering a local temporary view provide?", "options": ["A new HDFS replication rule", "A session-scoped SQL name for the DataFrame", "A guarantee that the rows are cached", "A permanent independent copy of all rows"], "correct": 1, "why": "A local temporary view makes the DataFrame queryable by name in its Spark session."}, {"id": "l5-p2", "lesson": "l5", "prompt": "Why can Spark SQL optimize a DataFrame expression more directly than opaque custom row logic?", "options": ["SQL permanently modifies input records", "It can inspect structured expressions and schema", "DataFrames contain only strings", "Every DataFrame is copied to one executor"], "correct": 1, "why": "The engine can reason about explicit relational operations and column types."}, {"id": "l5-p3", "lesson": "l5", "prompt": "Sales values from CSV are strings. What should you do before computing revenue totals?", "options": ["Add executors without changing the schema", "Rename the column total", "Sort the values lexicographically", "Set or verify numeric types and check invalid values"], "correct": 3, "why": "Numeric aggregation needs appropriate input types and attention to conversion failures."}], "mock": [{"id": "l5-m1", "lesson": "l5", "prompt": "Two teammates express the same filter in Spark SQL and the DataFrame API. Which statement is accurate?", "options": ["Only the DataFrame version has a schema", "SQL always sends all data to the driver", "Only the SQL version can use distributed tasks", "Both can use the same Spark SQL execution engine"], "correct": 3, "why": "Spark SQL supports both interfaces on one engine."}, {"id": "l5-m2", "lesson": "l5", "prompt": "You configure a DataFrame select and filter in a notebook, then call show. What is show doing?", "options": ["Only adding another lazy column expression", "Requesting a displayed result and triggering the necessary work", "Writing the full DataFrame permanently", "Choosing a cluster manager"], "correct": 1, "why": "show is an action that requests rows for display."}, {"id": "l5-m3", "lesson": "l5", "prompt": "Another session cannot see a locally registered view. What explains this?", "options": ["Spark SQL cannot name a DataFrame", "Views can reference only integer columns", "Local temporary views are scoped to the creating session", "All session queries require HDFS write access"], "correct": 2, "why": "A local temporary view belongs to the SparkSession that created it."}], "example": "Load the accounts table, inspect the types, filter for active accounts, register the result as a temporary view, and query customer counts by state.", "trap": "show, DataFrame count and writes trigger execution. select, filter and groupBy followed by aggregation describe a result."}, {"id": "l6", "title": "Joins, aggregates and NULLs", "group": "Spark SQL & DataFrames", "goal": "Predict row counts, unmatched records and aggregation outputs.", "concepts": [["Join type and grain", "An inner join keeps matching pairs. A left join also retains unmatched left-side rows with NULL right-side columns. Repeated keys multiply matching pairs."], ["Missing values", "Use IS NULL to check missing SQL values. COUNT(*) counts rows. COUNT(column) counts rows where that column is non-NULL."], ["Filtering and grouping", "WHERE filters rows before grouping. HAVING filters grouped results. A right-table filter in WHERE can remove the NULL-extended rows from a left join."]], "practice": [{"id": "l6-p1", "lesson": "l6", "prompt": "Three records on the left and two on the right share one key. How many joined pairs does that key create?", "options": ["6", "3", "2", "5"], "correct": 0, "why": "Each left row pairs with each matching right row, giving 3 × 2."}, {"id": "l6-p2", "lesson": "l6", "prompt": "Which expression counts orders after a customer left join when real orders always have a non-NULL order_id?", "options": ["COUNT(customer_id)", "SUM(customer_id)", "COUNT(order_id)", "COUNT(*)"], "correct": 2, "why": "COUNT(order_id) skips the NULL placeholder row for a customer without orders."}, {"id": "l6-p3", "lesson": "l6", "prompt": "How do you keep unmatched customers while matching only completed orders?", "options": ["Filter orders.status in WHERE after the left join", "Use HAVING orders.status be completed", "Convert the left join to an inner join", "Put the order status condition in ON or prefilter the orders"], "correct": 3, "why": "Filtering the right input before matching preserves left rows with no completed order."}], "mock": [{"id": "l6-m1", "lesson": "l6", "prompt": "A query must return cities whose total sales exceed 1,000. Where does the aggregate threshold go?", "options": ["In a temporary view name", "In the join key", "WHERE as SUM(sales) > 1000 before grouping", "HAVING after GROUP BY"], "correct": 3, "why": "HAVING evaluates conditions on grouped aggregate results."}, {"id": "l6-m2", "lesson": "l6", "prompt": "A left join doubles the total order value. Which investigation should come first?", "options": ["Use another SQL interface", "Change SUM to MAX without inspecting the rows", "Replace all missing values with 0", "Check whether the right-side join key has multiple matches per order"], "correct": 3, "why": "Multiple right-side matches can duplicate each order before aggregation."}, {"id": "l6-m3", "lesson": "l6", "prompt": "A group has five rows and two NULL amounts. What do COUNT(*) and COUNT(amount) report?", "options": ["5 and 5", "3 and 3", "3 and 5", "5 and 3"], "correct": 3, "why": "COUNT(*) counts rows and COUNT(amount) ignores NULL amounts."}], "example": "Join customers to orders to retain buyers and non-buyers. A customer with two matching orders contributes two joined rows, while one with no match has a NULL order ID.", "trap": "Verify each input’s grain before a join. If you need one row per customer, aggregate or deduplicate at the appropriate stage."}, {"id": "l7", "title": "Avro, Parquet and scan performance", "group": "Spark SQL & DataFrames", "goal": "Explain file-format tradeoffs using your Loudacre lab.", "concepts": [["Row and column layout", "Avro stores record fields together. Parquet organizes values by column within row groups, which can help analytical scans that need a few columns and can improve compression."], ["Pruning and pushdown", "Column pruning reads only needed columns. Directory partition pruning skips irrelevant partitions. Supported filters may be pushed to the source to reduce physical reads."], ["File counts and output partitions", "Output file count depends on how work is partitioned and written. A single file can reduce listing overhead for this lab, while too few write partitions can reduce parallelism at scale."]], "practice": [{"id": "l7-p1", "lesson": "l7", "prompt": "Which layout usually helps a wide table query that reads only customer_id and amount?", "options": ["Avro record-oriented storage solely because it is Avro", "Parquet columnar storage", "Uncompressed JSON text solely because it contains named keys", "Four more output files regardless of format"], "correct": 1, "why": "Parquet can avoid reading unneeded columns when the query projects a subset."}, {"id": "l7-p2", "lesson": "l7", "prompt": "What did your Avro and Parquet lab establish directly?", "options": ["Avro always takes at least twice the space", "Equal row counts and different measured sizes/file counts", "Parquet always produces one file", "Every row is identical column by column"], "correct": 1, "why": "The measured outputs had equal row counts and different bytes/file counts for that run."}, {"id": "l7-p3", "lesson": "l7", "prompt": "A table is directory-partitioned by month, and the query filters on one month. What optimization can skip other directories?", "options": ["Partition pruning", "ML feature assembly", "Broadcast joins", "RDD flatMap"], "correct": 0, "why": "Partition pruning uses the partition predicate to skip irrelevant directories."}], "mock": [{"id": "l7-m1", "lesson": "l7", "prompt": "The same one-file strategy is slow when writing terabytes. Why?", "options": ["It can funnel the write through very few tasks", "Adding a file always slows writes", "A single file prevents column pruning on every system", "Parquet always needs a single row per file"], "correct": 0, "why": "Output partition count influences write parallelism, especially as data grows."}, {"id": "l7-m2", "lesson": "l7", "prompt": "A filter eliminates many rows, but it uses a function the file reader cannot apply. What may happen?", "options": ["Spark silently drops the filter", "The table loses its schema", "The query automatically becomes a broadcast join", "Spark can still filter after reading the relevant data"], "correct": 3, "why": "A filter that cannot be pushed down may still be applied by Spark after scanning."}, {"id": "l7-m3", "lesson": "l7", "prompt": "A colleague explains the lab’s smaller Parquet result solely by its single file. Which response is best?", "options": ["Avro and Parquet use identical physical layouts", "File count and byte count always change in the same ratio", "Consider column encoding, compression and write layout before attributing the difference", "The row count must have dropped in Parquet"], "correct": 2, "why": "A single run changed more than one factor, so it does not isolate the effect of file count."}], "example": "Your conversion retained 129,764 rows in each format. Avro occupied 12.1 MB across four files. Parquet occupied 5.5 MB in one file. Compression, file layout and contents affect this measurement.", "trap": "Equal row counts support the row-count check. Compare schemas and values when you need stronger evidence of equivalent output."}, {"id": "l8", "title": "Query plans, broadcast and caching", "group": "Spark SQL & DataFrames", "goal": "Choose a performance fix based on the plan and workload.", "concepts": [["Inspect the plan", "explain shows Spark’s plan. A physical plan can help you spot exchanges, scans and chosen join strategies before investigating runtime metrics."], ["Broadcast joins", "Spark may send a suitably small lookup to executors. For an eligible join, this avoids shuffling the large input by the join key. Large broadcast inputs can stress memory."], ["Cache selectively", "Persist reusable data when it is costly to recompute and practical to store. Materialize it with work that consumes it and release it when done."]], "practice": [{"id": "l8-p1", "lesson": "l8", "prompt": "What does an Exchange in a Spark SQL physical plan suggest?", "options": ["Rows have been permanently saved", "Data redistribution or broadcast", "The SQL returned duplicate keys", "A model score was computed"], "correct": 1, "why": "Exchange nodes represent movement such as a shuffle or broadcast."}, {"id": "l8-p2", "lesson": "l8", "prompt": "Which input is a good broadcast candidate?", "options": ["The larger table by default", "A long text column chosen arbitrarily", "A small lookup joined to a large fact table", "Every input including the largest table"], "correct": 2, "why": "Executors need to hold the broadcast relation, so a genuinely small lookup is a good candidate."}, {"id": "l8-p3", "lesson": "l8", "prompt": "Which intermediate is the strongest candidate for caching?", "options": ["A cheap filter used exactly once", "An expensive result reused in several actions", "Every input whether it is read or not", "A result required after all executors exit"], "correct": 1, "why": "Reusing a costly intermediate can pay back the time and storage spent persisting it."}], "mock": [{"id": "l8-m1", "lesson": "l8", "prompt": "A query’s plan shows both an Exchange and a scan. The Spark UI shows one exchange task is far slower than similar tasks. What would you inspect?", "options": ["The model’s classification labels", "Only the driver’s font settings", "Only the SQL view name", "Partition sizes and key distribution for skew"], "correct": 3, "why": "A slow outlier at redistribution is consistent with an imbalanced partition."}, {"id": "l8-m2", "lesson": "l8", "prompt": "A previously small dimension grew to several gigabytes. What should you reconsider?", "options": ["Whether a left join can preserve rows", "Whether numeric inputs require types", "Whether broadcasting it still fits executor memory", "Whether HDFS stores files"], "correct": 2, "why": "Broadcasting a now-large relation can create memory and transfer pressure."}, {"id": "l8-m3", "lesson": "l8", "prompt": "A DataFrame is read once and written once. Why might caching it add cost?", "options": ["Cache always removes all output rows", "A cached DataFrame cannot be read by Spark SQL", "Caching prevents subsequent writes", "There is little reuse to repay storage and materialization overhead"], "correct": 3, "why": "Cache is most valuable when more than one consumer benefits from the computed data."}], "example": "Join hundreds of millions of orders to a small state lookup, then make several summaries. A broadcast join may avoid shuffling the orders. Persisting an expensive reused intermediate can save later work.", "trap": "Measure the bottleneck first. Caching, broadcasting and repartitioning solve different problems."}, {"id": "l9", "title": "ML on distributed data", "group": "ML & AI", "goal": "Trace a Spark ML pipeline and identify where training actually happens.", "concepts": [["Features, labels and predictions", "Features are model inputs. A label is the known outcome during supervised training. The prediction is a fitted model’s output on a row."], ["Estimators and transformers", "An estimator learns parameters with fit and returns a transformer, often a model. A transformer applies a rule with transform and returns a DataFrame."], ["Pipelines", "A Spark ML pipeline chains preprocessing and model steps. Fitting runs estimators in order, and the fitted pipeline applies consistent processing to new rows."]], "practice": [{"id": "l9-p1", "lesson": "l9", "prompt": "Which step learns the classifier’s parameters?", "options": ["Counting the training rows", "Calling fit on the estimator with training data", "Calling transform with the fitted model", "Naming the prediction column"], "correct": 1, "why": "fit estimates parameters from the training data and returns a model."}, {"id": "l9-p2", "lesson": "l9", "prompt": "What does VectorAssembler usually do?", "options": ["Combines input columns into a feature vector", "Learns a classifier from labels", "Calculates final test accuracy", "Creates an HDFS file directory"], "correct": 0, "why": "It creates a vector column from chosen feature columns."}, {"id": "l9-p3", "lesson": "l9", "prompt": "Which business problem is a regression task?", "options": ["Assigning a yes/no fraud label", "Predicting next month’s revenue in dollars", "Predicting whether an account churns", "Clustering unlabeled customers into groups"], "correct": 1, "why": "Regression predicts a numeric outcome. Binary outcomes are classification tasks."}], "mock": [{"id": "l9-m1", "lesson": "l9", "prompt": "A categorical encoder learned its mapping on the training data. How should it handle the test set?", "options": ["Apply the fitted encoder from training to the test rows", "Choose a different mapping for each test partition", "Remove the encoding step at inference", "Fit a new mapping on the test labels"], "correct": 0, "why": "Reusing fitted preprocessing keeps the feature representation consistent."}, {"id": "l9-m2", "lesson": "l9", "prompt": "The churn model sees a “date account closed” field that only appears after churn. What should you do?", "options": ["Include it because accuracy rises", "Broadcast it to all executors", "Move it into the label encoder", "Exclude it as unavailable at prediction time"], "correct": 3, "why": "A feature unavailable at inference can leak the outcome into the model."}, {"id": "l9-m3", "lesson": "l9", "prompt": "A fitted pipeline scores tomorrow’s rows. Which call applies it?", "options": ["fit with unknown labels", "groupByKey", "transform", "collect on the training set"], "correct": 2, "why": "The fitted PipelineModel transforms new input into output that can include predictions."}], "example": "To predict customer churn, assemble tenure and activity into a features vector. Fit a classifier on historical labels, then apply the fitted model to held-out customer records.", "trap": "VectorAssembler combines existing scalar inputs into a feature vector. Fit-dependent preprocessing belongs inside training."}, {"id": "l10", "title": "Evaluation, leakage and imbalanced classes", "group": "ML & AI", "goal": "Design a fair evaluation and pick metrics that match the business cost.", "concepts": [["Train, validate and test", "Fit on training data, select settings on validation data or through cross-validation, and reserve the test set for final evaluation. Use time-aware splits when predicting future periods."], ["Leakage through preprocessing", "Fit data-dependent stages inside each training fold. Applying scalers, imputers or encoders learned from held-out rows can bias evaluation."], ["Precision and recall", "Precision asks how many flagged positives are real. Recall asks how many actual positives were caught. Compare them with the costs of false alarms and misses."]], "practice": [{"id": "l10-p1", "lesson": "l10", "prompt": "What does recall measure in a churn model?", "options": ["The overall share of correct predictions", "The share of flagged accounts that actually churn", "The share of non-churners classified correctly", "The share of actual churners that were flagged"], "correct": 3, "why": "Recall divides correctly identified churners by all actual churners."}, {"id": "l10-p2", "lesson": "l10", "prompt": "When should you fit an imputer for a training/test evaluation?", "options": ["Separately on each test batch using the final labels", "On the test rows only", "On all rows before splitting", "On training rows, then apply the fitted imputer to test rows"], "correct": 3, "why": "Using only training rows to fit the imputer avoids information leakage."}, {"id": "l10-p3", "lesson": "l10", "prompt": "How should you evaluate forecasts of future customer activity?", "options": ["Let test results determine which dates count as training", "Train on earlier periods and evaluate on later periods", "Randomly use future events to engineer historical features", "Tune the model repeatedly on the final test period"], "correct": 1, "why": "Time-aware splits protect against training on information unavailable at forecast time."}], "mock": [{"id": "l10-m1", "lesson": "l10", "prompt": "Fraud investigators can review only a small batch and false alarms consume staff time. Which metric directly describes how many flagged cases are truly fraud?", "options": ["Specificity", "Precision", "Overall row count", "Recall"], "correct": 1, "why": "Precision measures true positives as a share of flagged positives."}, {"id": "l10-m2", "lesson": "l10", "prompt": "Your classifier predicts “stay” for every customer and churn prevalence is 1%. What is its churn recall?", "options": ["99%", "0%", "100%", "1%"], "correct": 1, "why": "It identifies zero of the actual churners, so recall is zero."}, {"id": "l10-m3", "lesson": "l10", "prompt": "A team checks final test accuracy after every hyperparameter change and picks the best. What is the issue?", "options": ["Its test score is always exactly unbiased", "It is using the test set for model selection", "Its model cannot have hyperparameters", "The feature vector has too many columns by definition"], "correct": 1, "why": "Repeated selection against test scores makes that test set part of the tuning process."}], "example": "In a data set where only 1% of accounts churn, a model that predicts “stays” for everyone reports 99% accuracy but finds zero churners.", "trap": "Distributed training improves the capacity to process data. Model quality still depends on features, target definitions and how you evaluate."}]</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const lessons = JSON.parse($('course-data').textContent);
+const key = 'buan6346-test2-study-v1';
+const statusLabels = {new:'Not started', learning:'Learning', confident:'Confident'};
+const mockBank = Object.fromEntries(lessons.flatMap(l => l.mock.map(q => [q.id,q])));
+const lessonBank = Object.fromEntries(lessons.flatMap(l => l.practice.map(q => [q.id,q])));
+const conceptIds = new Set(lessons.flatMap(l => l.concepts.map((_,i) => l.id+'-'+i)));
+const empty = () => ({version:1, statuses:{}, checks:{}, answers:{}, mock:null, history:[]});
+let state = empty();
+let current = lessons[0];
+let view = 'learn';
+let stored = true;
+const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const getStatus = l => state.statuses[l.id] || 'new';
+const own = (obj,id) => Object.hasOwn(obj,id);
+const validChoice = (n,q) => q && Number.isInteger(n) && n >= 0 && n < q.options.length;
+function cleanMap(obj, valid){
+  return Object.fromEntries(Object.entries(obj ?? {}).filter(([id,v]) => valid(id,v)));
+}
+function validMock(m){
+  if (!m || !Array.isArray(m.ids) || m.ids.length !== 24 || new Set(m.ids).size !== 24
+    || m.ids.some(id => !own(mockBank,id)) || typeof m.done !== 'boolean') return null;
+  const answers = cleanMap(m.answers,(id,n) => m.ids.includes(id) && validChoice(n,mockBank[id]));
+  if (m.done && Object.keys(answers).length !== m.ids.length) return null;
+  return {ids:m.ids,answers,done:m.done};
+}
+function clean(raw){
+  if (!raw || raw.version !== 1 || !raw.statuses || !raw.checks || !raw.answers || !Array.isArray(raw.history))
+    throw new Error('Choose a backup exported from this Big Data tracker.');
+  return {
+    version:1,
+    statuses:cleanMap(raw.statuses,(id,s) => lessons.some(l => l.id===id) && own(statusLabels,s)),
+    checks:cleanMap(raw.checks,(id,v) => conceptIds.has(id) && v===true),
+    answers:cleanMap(raw.answers,(id,n) => own(lessonBank,id) && validChoice(n,lessonBank[id])),
+    mock:validMock(raw.mock),
+    history:raw.history.filter(h => h && Number.isInteger(h.score) && h.score>=0 && h.score<=24
+      && typeof h.date==='string' && Number.isFinite(Date.parse(h.date))).slice(0,30)
+  };
+}
+try{
+  const raw = localStorage.getItem(key);
+  if(raw) state = clean(JSON.parse(raw));
+}catch{stored=false}
+function notice(message){
+  $('storageNote').textContent = message || (stored?'Progress is saved in this browser where supported.':'Browser storage is unavailable. Export progress before closing.');
+}
+function save(message){
+  try{localStorage.setItem(key,JSON.stringify(state));stored=true}catch{stored=false}
+  notice(stored?message:undefined);
+  renderMetrics();
+}
+function renderMetrics(){
+  const confident = lessons.filter(l => getStatus(l)==='confident').length;
+  const entries = Object.entries(state.answers);
+  const correct = entries.filter(([id,n]) => lessonBank[id].correct===n).length;
+  const metrics = [
+    [confident+' / '+lessons.length,'Lessons confident'],
+    [Object.keys(state.checks).length+' / '+conceptIds.size,'Concepts reviewed'],
+    [entries.length+' / '+Object.keys(lessonBank).length,'Practice attempted'],
+    [entries.length ? Math.round(100*correct/entries.length)+'%' : '—','Practice accuracy']
+  ];
+  $('metrics').innerHTML = metrics.map(([v,label]) => '<div class="metric"><strong>'+v+'</strong><span>'+label+'</span></div>').join('');
+  $('progress').max = lessons.length;
+  $('progress').value = confident;
+}
+function renderNavigation(){
+  const query = $('search').value.trim().toLowerCase();
+  const filter = $('filter').value;
+  const shown = lessons.filter(l => {
+    const searchable = [l.title,l.group,l.goal,l.example,l.concepts.flat().join(' ')].join(' ').toLowerCase();
+    if(!searchable.includes(query)) return false;
+    if(filter==='todo') return getStatus(l)!=='confident';
+    if(filter==='missed') return l.practice.some(q => own(state.answers,q.id) && state.answers[q.id]!==q.correct);
+    return filter==='all' || filter===l.group;
+  });
+  $('lessonList').innerHTML = shown.map(l => '<button class="lesson-link" data-open="'+l.id+'" aria-current="'+(current.id===l.id)+'">'+esc(l.title)+'<small>'+statusLabels[getStatus(l)]+'</small></button>').join('') || '<p class="intro">No lessons match.</p>';
+}
+function question(q,i,selected,graded,kind){
+  const options = q.options.map((option,n) => {
+    const color = graded ? n===q.correct ? ' correct' : n===selected ? ' wrong' : '' : '';
+    return '<button class="option'+color+'" data-kind="'+kind+'" data-question="'+q.id+'" data-choice="'+n+'" aria-pressed="'+(n===selected)+'"'+(graded?' disabled':'')+'>'+esc(option)+'</button>';
+  }).join('');
+  const feedback = graded ? '<p class="feedback"><strong>'+(selected===q.correct?'Correct.':'Correct answer: '+esc(q.options[q.correct])+'.')+'</strong> '+esc(q.why)+'</p>' : '';
+  return '<div class="question"><fieldset><legend>'+(i+1)+'. '+esc(q.prompt)+'</legend>'+options+'</fieldset>'+feedback+'</div>';
+}
+function renderLesson(){
+  const l = current;
+  const statusButtons = Object.entries(statusLabels).map(([value,label]) => '<button class="btn'+(getStatus(l)===value?' checked':'')+'" data-status="'+value+'" aria-pressed="'+(getStatus(l)===value)+'">'+label+'</button>').join('');
+  const concepts = l.concepts.map(([title,body],i) => {
+    const id = l.id+'-'+i;
+    const checked = !!state.checks[id];
+    return '<div class="concept"><div class="row"><h3>'+esc(title)+'</h3><button class="btn'+(checked?' checked':'')+'" aria-pressed="'+checked+'" data-check="'+id+'">'+(checked?'Reviewed':'Mark reviewed')+'</button></div><p>'+esc(body)+'</p></div>';
+  }).join('');
+  const answered = l.practice.some(q=>own(state.answers,q.id));
+  $('lesson').innerHTML = '<article class="card"><p class="meta">'+esc(l.group)+'</p><h2 tabindex="-1" id="lessonTitle">'+esc(l.title)+'</h2>'
+    +'<p class="intro">'+esc(l.goal)+'</p><div class="row" aria-label="Lesson confidence">'+statusButtons+'</div>'
+    +'<div class="example"><strong>Worked example</strong>'+esc(l.example)+'</div>'+concepts+'<div class="trap"><strong>Common trap</strong>'+esc(l.trap)+'</div>'
+    +'<details><summary>Explain it aloud</summary><p>'+esc(l.goal)+' Give your own example and explain the common trap before marking the lesson confident.</p></details></article>'
+    +'<article class="card"><h3>Practice questions</h3><p class="intro">Choose an answer for immediate feedback.</p>'
+    +l.practice.map((q,i)=>question(q,i,state.answers[q.id],own(state.answers,q.id),'practice')).join('')
+    +(answered?'<button class="btn" id="retry">Retry these questions</button>':'')+'</article>';
+}
+function renderPlan(){
+  $('plan').innerHTML = '<article class="card"><h2>Study plan</h2><ol class="study-list">'
+   +'<li><strong>Spark Core</strong> · Trace a job from the driver to executors. Explain when work begins, when data moves and why one task can hold up a stage.<br><button class="btn" data-open="l1">Start Spark Core</button></li>'
+   +'<li><strong>Spark SQL &amp; DataFrames</strong> · Predict a left join’s output, check NULLs and explain your Avro/Parquet result before choosing a performance fix.<br><button class="btn" data-open="l5">Start Spark SQL</button></li>'
+   +'<li><strong>ML &amp; AI</strong> · Trace preprocessing, fitting and scoring. Use the churn example to explain leakage and why accuracy can mislead.<br><button class="btn" data-open="l9">Start ML &amp; AI</button></li>'
+   +'<li><strong>Mixed review</strong> · Take a mock, then return to the lessons behind your missed questions.<br><button class="btn" data-go="mock">Open mock exam</button></li></ol></article>';
+}
+const shuffled = list => {
+  const copy = [...list];
+  for(let i=copy.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [copy[i],copy[j]]=[copy[j],copy[i]];
+  }
+  return copy;
+};
+function newMock(){
+  const pools = lessons.map(l=>shuffled(l.mock));
+  const base = pools.flatMap(p=>p.slice(0,2));
+  const extra = shuffled(pools.map(p=>p[2])).slice(0,4);
+  state.mock={ids:shuffled([...base,...extra]).map(q=>q.id),answers:{},done:false};
+  save();
+  renderMock();
+  $('mockTitle').focus();
+}
+function renderMock(){
+  const m = state.mock;
+  const history = state.history.length ? '<details class="history"><summary>Score history</summary><ol>'
+    +state.history.map(h=>'<li>'+esc(new Date(h.date).toLocaleDateString())+' · '+h.score+' / 24</li>').join('')+'</ol></details>' : '';
+  let html = '<article class="card"><h2 id="mockTitle" tabindex="-1">24-question mixed mock</h2><p class="intro">Original scenario questions drawn from all 10 lessons. Finish the set to see your score and explanations.</p>';
+  if(!m){
+    $('mock').innerHTML=html+'<button class="btn primary" id="startMock">Start mock</button>'+history+'</article>';
+    return;
+  }
+  const qs = m.ids.map(id=>mockBank[id]);
+  const answerCount = Object.keys(m.answers).length;
+  const missed = m.done ? qs.filter(q=>m.answers[q.id]!==q.correct) : [];
+  if(m.done){
+    const next = [...new Set(missed.map(q=>q.lesson))];
+    html += '<p><strong>'+ (qs.length-missed.length)+' / '+qs.length+' correct</strong> · '+Math.round(100*(qs.length-missed.length)/qs.length)+'%</p>';
+    if(next.length) html += '<p class="intro">Review these lessons, then try a new set.</p><div class="action-row">'
+      +next.map(id=>'<button class="btn" data-open="'+id+'">'+esc(lessons.find(l=>l.id===id).title)+'</button>').join('')+'</div>';
+    html += '<p class="history"><button class="btn primary" id="startMock">Start a new mock</button></p>';
+  }else{
+    html += '<p id="mockCount" role="status">'+answerCount+' / '+qs.length+' answered</p>';
+  }
+  html += history+'</article><article class="card">';
+  html += qs.map((q,i)=>question(q,i,m.answers[q.id],m.done,'mock')).join('');
+  if(!m.done) html+='<button class="btn primary" id="grade">Submit mock</button><p class="warning" id="mockError" role="status"></p>';
+  $('mock').innerHTML=html+'</article>';
+}
+const terms = [
+  ['Action','Requests an output and triggers the work required to produce it.'],['Broadcast join','Sends a small join relation to executors.'],
+  ['Cluster manager','Allocates application resources. YARN is one example.'],['DataFrame','Distributed rows with named, typed columns.'],
+  ['Driver','Coordinates a Spark application and schedules work.'],['Estimator','Learns with fit and returns a transformer.'],
+  ['Executor','Process that runs tasks and can store cached partitions.'],['Lineage','Dependencies Spark can use to recompute an RDD partition.'],
+  ['Partition','Slice of a distributed dataset processed by a task in a stage.'],['Predicate pushdown','Applies eligible filters in the underlying source reader.'],
+  ['RDD','Resilient Distributed Dataset. An immutable partitioned collection.'],['Shuffle','Exchange of data across partitions for downstream processing.'],
+  ['Skew','Uneven distribution of records or work across partitions.'],['Stage','Group of tasks with work separated from other stages by scheduling boundaries such as a shuffle.'],
+  ['Transformation','Describes a new distributed result, commonly evaluated lazily.'],['Transformer','Applies a learned model or a fixed rule using transform.']
+];
+function renderReference(){
+  $('glossary').innerHTML='<article class="card"><h2>Plain-English glossary</h2><dl class="glossary">'+terms.map(([term,desc])=>'<div><dt>'+esc(term)+'</dt><dd>'+esc(desc)+'</dd></div>').join('')+'</dl></article>';
+  $('sources').innerHTML='<article class="card"><h2>Test 2 coverage</h2>'
+    +'<p class="intro">Your earlier RegisterBlast lookup showed Dec 11–16, 2026. Confirm your reservation in <a href="https://ets.utdallas.edu/testing-center/students/">UT Dallas Testing Center / RegisterBlast</a>.</p>'
+    +'<p>The BUAN 6346 course map identifies Spark, Spark SQL and DataFrames, and ML/AI as post-midterm areas. The detailed lessons and questions are study practice. Check Canvas for the official topic list, exam format and whether earlier material is cumulative.</p>'
+    +'<ul class="sources"><li><a href="https://chatgpt.com/library?file_id=libfile_1308a661b09081919e6937f12b11a749&amp;account_id=personal">BUAN 6346 Midterm Study Guide</a>, pp. 11–12 · course map</li>'
+    +'<li>Week 4 Loudacre lab · Sqoop ingestion and your Avro/Parquet conversion measurements</li>'
+    +'<li><a href="https://spark.apache.org/docs/3.5.6/rdd-programming-guide.html">Apache Spark RDD Programming Guide</a> · execution and RDDs</li>'
+    +'<li><a href="https://spark.apache.org/docs/latest/sql-programming-guide.html">Apache Spark SQL and DataFrames Guide</a> · structured processing and tuning</li>'
+    +'<li><a href="https://spark.apache.org/docs/3.5.6/ml-pipeline.html">Apache Spark ML Pipelines</a> · estimators, transformers and pipelines</li></ul></article>';
+}
+function setView(next){
+  view = next;
+  for(const tab of document.querySelectorAll('[data-view]')){
+    const active = tab.dataset.view===next;
+    tab.classList.toggle('active',active);
+    if(active) tab.setAttribute('aria-current','page'); else tab.removeAttribute('aria-current');
+    $(tab.dataset.view).hidden=!active;
+  }
+  if(next==='mock') renderMock();
+}
+function selectLesson(id){
+  const lesson=lessons.find(l=>l.id===id);
+  if(!lesson) return;
+  current=lesson;
+  setView('learn');renderNavigation();renderLesson();
+  $('lessonTitle').focus();
+}
+document.addEventListener('click',event=>{
+  const button=event.target.closest('button');
+  if(!button) return;
+  const d=button.dataset;
+  if(d.view || d.go){setView(d.view || d.go);return}
+  if(d.open){selectLesson(d.open);return}
+  if(d.status){
+    state.statuses[current.id]=d.status;
+    save();renderNavigation();renderLesson();
+    document.querySelector('[data-status="'+d.status+'"]').focus();
+    return;
+  }
+  if(d.check){
+    if(state.checks[d.check]) delete state.checks[d.check]; else state.checks[d.check]=true;
+    save();renderLesson();document.querySelector('[data-check="'+d.check+'"]').focus();return;
+  }
+  if(d.kind==='practice'){
+    state.answers[d.question]=Number(d.choice);
+    const card=button.closest('.question');
+    const parent=card.parentElement;
+    const index=Array.from(parent.querySelectorAll('.question')).indexOf(card);
+    const currentScroll=window.scrollY;
+    save();renderNavigation();renderLesson();
+    const feedback=document.querySelectorAll('#lesson .question')[index].querySelector('.feedback');
+    feedback.tabIndex=-1;feedback.focus({preventScroll:true});window.scrollTo(0,currentScroll);return;
+  }
+  if(d.kind==='mock' && state.mock && !state.mock.done){
+    state.mock.answers[d.question]=Number(d.choice);
+    const options=button.closest('fieldset').querySelectorAll('button');
+    for(const option of options) option.setAttribute('aria-pressed',String(option===button));
+    $('mockCount').textContent=Object.keys(state.mock.answers).length+' / 24 answered';
+    $('mockError').textContent='';
+    save();return;
+  }
+  if(button.id==='retry'){
+    current.practice.forEach(q=>delete state.answers[q.id]);
+    save();renderNavigation();renderLesson();$('lessonTitle').focus();return;
+  }
+  if(button.id==='startMock'){newMock();return}
+  if(button.id==='grade'){
+    const m=state.mock;
+    const remaining=m.ids.length-Object.keys(m.answers).length;
+    if(remaining){$('mockError').textContent='Answer the remaining '+remaining+(remaining===1?' question.':' questions.');return}
+    m.done=true;
+    const score=m.ids.filter(id=>m.answers[id]===mockBank[id].correct).length;
+    state.history.unshift({score,date:new Date().toISOString()});
+    state.history=state.history.slice(0,30);
+    save();renderMock();$('mockTitle').focus();
+  }
+});
+$('search').addEventListener('input',renderNavigation);
+$('filter').addEventListener('change',renderNavigation);
+$('export').addEventListener('click',()=>{
+  const url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));
+  const link=document.createElement('a');
+  link.href=url;link.download='BUAN6346_Test2_Progress.json';link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+$('import').addEventListener('click',()=>$('backup').click());
+$('backup').addEventListener('change',async event=>{
+  const file=event.target.files[0];
+  event.target.value='';
+  if(!file)return;
+  try{
+    if(file.size>250000) throw new Error('Choose a backup exported from this Big Data tracker.');
+    const restored=clean(JSON.parse(await file.text()));
+    if(!confirm('Restore this backup and replace progress in this browser?'))return;
+    state=restored;save('Progress restored.');renderNavigation();renderLesson();
+    if(view==='mock')renderMock();
+  }catch{notice('Could not restore this file. Choose a backup exported from this Big Data tracker.')}
+});
+notice();renderMetrics();renderNavigation();renderLesson();renderPlan();renderReference();
+</script>
+</body>
+</html>
